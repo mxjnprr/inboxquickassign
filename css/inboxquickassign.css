@@ -1,0 +1,20 @@
+/* Copyright (C) 2026 Air MKG — GPL v3+
+ * Inbox, affectation rapide : pastilles des personnes sur la ligne « Attribué à ». Variables d'Inbox seulement
+ * (thèmes clair, sombre, contraste, couleur d'accent, densité).
+ */
+.iqa-quick { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--ibx-s1); padding-left: var(--ibx-s2); border-left: 1px solid var(--ibx-border); }
+.iqa-chip { gap: 0.3rem; padding: 0 var(--ibx-s2) 0 0.15rem; border-radius: 999px; }
+.iqa-chip .iqa-chip__avatar { border: 0; transition: filter var(--ibx-dur, .15s) ease-out, opacity var(--ibx-dur, .15s) ease-out; }
+
+/* Non attribuée : pastille estompée, en couleur au survol */
+.iqa-chip[aria-pressed="false"] { --_fg: var(--ibx-text-muted); }
+.iqa-chip[aria-pressed="false"] .iqa-chip__avatar { filter: grayscale(1); opacity: .6; }
+.iqa-chip[aria-pressed="false"]:hover .iqa-chip__avatar,
+.iqa-chip[aria-pressed="false"]:focus-visible .iqa-chip__avatar { filter: none; opacity: 1; }
+
+/* Attribuée : fond d'accent, comme « Moi » */
+.iqa-chip[aria-pressed="true"] { --_fg: var(--ibx-text); --_bg: var(--ibx-accent-soft); --_bd: var(--ibx-accent); --_bg-h: var(--ibx-accent-softer); --_bd-h: var(--ibx-accent); font-weight: 600; }
+
+/* Fenêtre « Modifier » d'Inbox ouverte le temps d'un clic sur une pastille : jamais montrée, rien n'y prend le focus */
+html.iqa-silent dialog.ibx-dialog { visibility: hidden !important; opacity: 0 !important; transition: none !important; animation: none !important; }
+html.iqa-silent dialog.ibx-dialog::backdrop { visibility: hidden !important; background: transparent !important; animation: none !important; }
